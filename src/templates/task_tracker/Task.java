@@ -14,7 +14,7 @@ public class Task {
     private LocalDate dueDate;
 
     // additional
-    private LocalDateTime createdAt;
+    private final LocalDateTime createdAt;
     private LocalDateTime completedAt;
     private LocalDate startDate;
     private String description;
@@ -96,7 +96,7 @@ public class Task {
         System.out.print("Rename the task \"" + taskName + "\" to: ");
         taskName = validateTaskName(scanner.nextLine());
 
-        System.out.println("Habit was successfully renamed to: " + taskName);
+        System.out.println("Task was successfully renamed to: " + taskName);
     }
 
     public void removePriority() {

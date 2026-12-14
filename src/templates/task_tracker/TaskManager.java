@@ -1,15 +1,12 @@
 package templates.task_tracker;
 
-import templates.habit_tracker.Habit;
-
-import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public class TaskManager {
-    private List<Task> tasks = new ArrayList<>();
+    private final List<Task> tasks = new ArrayList<>();
 
     public void createTask(Scanner scanner) {
         System.out.print("Write a task name: ");
@@ -41,7 +38,7 @@ public class TaskManager {
 
     public Task selectTask(Scanner scanner) {
         if (tasks.isEmpty()) {
-            System.out.println("You don't have any habits yet");
+            System.out.println("You don't have any tasks yet");
             return null;
         }
 
@@ -53,7 +50,7 @@ public class TaskManager {
             int choice = Integer.parseInt(scanner.nextLine());
 
             if (choice < 1 || choice > tasks.size()) {
-                System.out.println("Invalid habit number");
+                System.out.println("Invalid task number");
                 return null;
             }
 
@@ -91,12 +88,20 @@ public class TaskManager {
             return;
         }
 
-        System.out.print("Write a start date to remove: ");
+        if (task.getStartDate() == null) {
+            System.out.println("This task doesn't have a start date.");
+            return;
+        }
 
-        try {
+        System.out.print("Are you sure you want to remove the start date (" + task.getStartDate() + ")? (yeah/nah): ");
+
+        String answer = scanner.nextLine();
+
+        if (answer.equalsIgnoreCase("yeah")) {
             task.removeStartDate();
-        } catch (DateTimeParseException e) {
-            System.out.println("Please write the correct date.");
+            System.out.println("Start date was successfully removed.");
+        } else {
+            System.out.println("Start date was not removed.");
         }
     }
 
@@ -107,12 +112,20 @@ public class TaskManager {
             return;
         }
 
-        System.out.print("Write a due date to remove: ");
+        if (task.getDueDate() == null) {
+            System.out.println("This task doesn't have a due date.");
+            return;
+        }
 
-        try {
+        System.out.print("Are you sure you want to remove the due date (" + task.getDueDate() + ")? (yeah/nah): ");
+
+        String answer = scanner.nextLine();
+
+        if (answer.equalsIgnoreCase("yeah")) {
             task.removeDueDate();
-        } catch (DateTimeParseException e) {
-            System.out.println("Please write the correct date.");
+            System.out.println("Due date was successfully removed.");
+        } else {
+            System.out.println("Due date was not removed.");
         }
     }
 
@@ -121,6 +134,6 @@ public class TaskManager {
     }
 
     public List<Task> getTasks() {
-        return tasks;
+        return List.copyOf(tasks);
     }
 }

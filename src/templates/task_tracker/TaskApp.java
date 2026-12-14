@@ -1,7 +1,5 @@
 package templates.task_tracker;
 
-import templates.habit_tracker.Habit;
-
 import java.util.Scanner;
 
 public class TaskApp {
