@@ -30,10 +30,6 @@ public class Habit {
     }
 
     public void completeHabit(Scanner scanner) {
-        System.out.print("Did you do this habit earlier? (yeah/nah): ");
-        String habitCompletedEarlier = scanner.nextLine();
-
-        if (habitCompletedEarlier.equals("yeah")) {
 
             while (true) {
                 System.out.print("Please write a date when you completed this habit " + "(yyyy-mm-dd | press q to quit): ");
@@ -59,12 +55,6 @@ public class Habit {
                     System.out.println("Please write the correct date");
                 }
             }
-
-        } else if (habitCompletedEarlier.equals("nah")) {
-            System.out.println("You haven't completed this habit earlier.");
-        } else {
-            System.out.println("Please learn how to write properly");
-        }
 
         calculateStreaks();
         showStatistics();
@@ -100,10 +90,11 @@ public class Habit {
 
         LocalDate today = LocalDate.now();
 
-        if (completedDates.contains(today)) {
-            currentStreak = 1;
+        LocalDate date = completedDates.contains(today) ? today : today.minusDays(1);
 
-            LocalDate date = today.minusDays(1);
+        if (completedDates.contains(date)) {
+            currentStreak = 1;
+            date = date.minusDays(1);
 
             while (completedDates.contains(date)) {
                 currentStreak++;

@@ -9,8 +9,8 @@ public class HabitApp {
     private final Scanner scanner;
     private final HabitManager habitManager;
 
-    public HabitApp() {
-        scanner = new Scanner(System.in);
+    public HabitApp(Scanner scanner) {
+        this.scanner = scanner;
         habitManager = new HabitManager();
     }
 
@@ -45,15 +45,12 @@ public class HabitApp {
 
                 case "5":
                     running = false;
-                    System.out.println("Bye");
                     break;
 
                 default:
                     System.out.println("Please choose a valid option");
             }
         }
-
-        scanner.close();
     }
 
     private void showMainMenu() {

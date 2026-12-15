@@ -6,8 +6,8 @@ public class TaskApp {
     private final Scanner scanner;
     private final TaskManager taskManager;
 
-    public TaskApp() {
-        scanner = new Scanner(System.in);
+    public TaskApp(Scanner scanner) {
+        this.scanner = scanner;
         taskManager = new TaskManager();
     }
 
@@ -38,14 +38,11 @@ public class TaskApp {
                     break;
                 case "5":
                     running = false;
-                    System.out.println("Bye");
                     break;
                 default:
                     System.out.println("Please choose a valid option");
             }
         }
-
-        scanner.close();
     }
 
     private void showMainMenu() {
@@ -82,6 +79,7 @@ public class TaskApp {
 
                 case "2":
                     task.complete();
+                    System.out.println("Task was completed");
                     break;
 
                 case "3":
